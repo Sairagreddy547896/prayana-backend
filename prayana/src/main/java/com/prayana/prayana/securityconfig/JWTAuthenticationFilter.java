@@ -46,6 +46,10 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
         }
 
         if(accessToken == null || accessToken.isBlank()){
+            sendErrorResponse(response,
+                    HttpServletResponse.SC_UNAUTHORIZED,
+                    "ACCESS_TOKEN_MISSING",
+                    "Access token is missing");
             filterChain.doFilter(request,response);
             return;
         }
